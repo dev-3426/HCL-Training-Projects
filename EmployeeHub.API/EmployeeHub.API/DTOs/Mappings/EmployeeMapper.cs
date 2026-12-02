@@ -14,6 +14,9 @@ namespace EmployeeHub.API.DTOs.Mappings
                 FirstName = employee.FirstName,
                 LastName = employee.LastName,
                 Email = employee.Email,
+                PhoneNumber = employee.PhoneNumber,
+                Salary = employee.Salary,
+                DateOfJoining = employee.DateOfJoining,
                 IsActive = employee.IsActive
             };
         }
