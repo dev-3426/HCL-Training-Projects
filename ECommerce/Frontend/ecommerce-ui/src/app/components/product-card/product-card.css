@@ -1,0 +1,15 @@
+.product-card {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+button {
+  padding: 10px 18px;
+  background: #172554;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
