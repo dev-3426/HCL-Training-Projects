@@ -1,0 +1,45 @@
+
+
+<div class="category-container">
+  <h2>Category Management</h2>
+
+  <a routerLink="/categories/add" class="add-button">
+    Add Category
+  </a>
+
+  <p *ngIf="loading">Loading categories...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <table *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Category Name</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let category of categories">
+        <td>{{ category.categoryId }}</td>
+        <td>{{ category.categoryName }}</td>
+        <td>{{ category.description }}</td>
+        <td>{{ category.isActive ? 'Active' : 'Inactive' }}</td>
+        <td>
+          <a [routerLink]="['/categories/edit', category.categoryId]">
+            Edit
+          </a>
+
+          <button (click)="deleteCategory(category.categoryId)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

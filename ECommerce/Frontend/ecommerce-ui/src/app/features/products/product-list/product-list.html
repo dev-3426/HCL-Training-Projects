@@ -1,0 +1,52 @@
+
+<div class="product-container">
+  <h2>Product Management</h2>
+
+  <a routerLink="/products/add" class="add-button">
+    Add Product
+  </a>
+
+  <p *ngIf="loading">Loading products...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <table *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.productId }}</td>
+        <td>{{ product.productName }}</td>
+        <td>{{ product.category?.categoryName }}</td>
+        <td>₹{{ product.price }}</td>
+        <td>{{ product.stockQuantity }}</td>
+        <td>{{ product.isActive ? 'Active' : 'Inactive' }}</td>
+        <td>
+          <a [routerLink]="['/products/details', product.productId]">
+            View
+          </a>
+
+          <a [routerLink]="['/products/edit', product.productId]">
+            Edit
+          </a>
+
+          <button (click)="deleteProduct(product.productId)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,40 @@
+
+<div class="details-container">
+
+  <h2>Product Details</h2>
+
+  <p *ngIf="loading">Loading product details...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <div *ngIf="product as p" class="product-card">
+
+    <h3>{{ p.productName }}</h3>
+
+    <p><strong>Product ID:</strong> {{ p.productId }}</p>
+
+    <p><strong>Description:</strong> {{ p.description }}</p>
+
+    <p><strong>Price:</strong> ₹{{ p.price }}</p>
+
+    <p><strong>Stock Quantity:</strong> {{ p.stockQuantity }}</p>
+
+    <p><strong>Category:</strong>
+      {{ p.category?.categoryName || 'Category unavailable' }}
+    </p>
+
+    <p><strong>Status:</strong>
+      {{ p.isActive ? 'Active' : 'Inactive' }}
+    </p>
+
+    <a [routerLink]="['/products/edit', p.productId]">
+      Edit Product
+    </a>
+
+  </div>
+
+  <a routerLink="/products">Back to Products</a>
+
+</div>

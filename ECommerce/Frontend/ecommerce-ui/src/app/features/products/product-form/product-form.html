@@ -1,0 +1,43 @@
+<p>product-form works!</p>
+
+<div class="form-container">
+  <h2>{{ productId ? 'Edit Product' : 'Add Product' }}</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+
+    <label>Product Name</label>
+    <input type="text" formControlName="productName"
+      placeholder="Enter product name">
+
+    <label>Description</label>
+    <textarea formControlName="description"
+      placeholder="Enter description"></textarea>
+
+    <label>Price (₹)</label>
+    <input type="number" formControlName="price">
+
+    <label>Stock Quantity</label>
+    <input type="number" formControlName="stockQuantity">
+
+    <label>Category</label>
+    <select formControlName="categoryId">
+      <option [ngValue]="0" disabled>Select Category</option>
+      <option *ngFor="let category of categories"
+        [ngValue]="category.categoryId">
+        {{ category.categoryName }}
+      </option>
+    </select>
+
+    <label class="checkbox">
+      <input type="checkbox" formControlName="isActive">
+      Active
+    </label>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <button type="submit">
+      {{ productId ? 'Update Product' : 'Save Product' }}
+    </button>
+
+  </form>
+</div>

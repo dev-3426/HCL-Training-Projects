@@ -1,0 +1,38 @@
+
+<div class="form-container">
+  <h2>{{ categoryId ? 'Edit Category' : 'Add Category' }}</h2>
+
+  <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+
+    <label>Category Name</label>
+    <input
+      type="text"
+      formControlName="categoryName"
+      placeholder="Enter category name">
+
+    <small *ngIf="categoryForm.controls['categoryName'].touched &&
+      categoryForm.controls['categoryName'].invalid">
+      Category name is required (2–100 characters).
+    </small>
+
+    <label>Description</label>
+    <textarea
+      formControlName="description"
+      placeholder="Enter description">
+    </textarea>
+
+    <label class="checkbox">
+      <input type="checkbox" formControlName="isActive">
+      Active
+    </label>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <button type="submit">
+      {{ categoryId ? 'Update Category' : 'Save Category' }}
+    </button>
+
+  </form>
+</div>

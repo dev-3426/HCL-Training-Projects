@@ -1,4 +1,3 @@
-
 using ECommerce.API.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -6,7 +5,8 @@ namespace ECommerce.API.Data;
 
 public class ApplicationDbContext : DbContext
 {
-    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+    public ApplicationDbContext(
+        DbContextOptions<ApplicationDbContext> options)
         : base(options)
     {
     }
@@ -21,22 +21,48 @@ public class ApplicationDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
+        // Category configuration
+        modelBuilder.Entity<Category>()
+            .HasIndex(c => c.CategoryName)
+            .IsUnique();
+
+        modelBuilder.Entity<Category>()
+            .Property(c => c.CategoryName)
+            .HasMaxLength(100)
+            .IsRequired();
+
+        // Product configuration
+        modelBuilder.Entity<Product>()
+            .Property(p => p.ProductName)
+            .HasMaxLength(150)
+            .IsRequired();
+
         modelBuilder.Entity<Product>()
             .Property(p => p.Price)
             .HasPrecision(10, 2);
 
-        modelBuilder.Entity<Order>()
-            .Property(o => o.TotalAmount)
-            .HasPrecision(10, 2);
+        modelBuilder.Entity<Product>()
+            .ToTable(t =>
+            {
+                t.HasCheckConstraint(
+                    "CK_Products_Price", "[Price] >= 0");
 
-        modelBuilder.Entity<CartItem>()
-            .HasIndex(c => new { c.UserId, c.ProductId })
-            .IsUnique();
+                t.HasCheckConstraint(
+                    "CK_Products_StockQuantity",
+                    "[StockQuantity] >= 0");
+            });
 
+        // Category - Product relationship
         modelBuilder.Entity<Product>()
             .HasOne(p => p.Category)
             .WithMany(c => c.Products)
-            .HasForeignKey(p => p.CategoryId);
+            .HasForeignKey(p => p.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Cart configuration
+        modelBuilder.Entity<CartItem>()
+            .HasIndex(c => new { c.UserId, c.ProductId })
+            .IsUnique();
 
         modelBuilder.Entity<CartItem>()
             .HasOne(c => c.User)
@@ -47,6 +73,11 @@ public class ApplicationDbContext : DbContext
             .HasOne(c => c.Product)
             .WithMany(p => p.CartItems)
             .HasForeignKey(c => c.ProductId);
+
+        // Order configuration
+        modelBuilder.Entity<Order>()
+            .Property(o => o.TotalAmount)
+            .HasPrecision(10, 2);
 
         modelBuilder.Entity<Order>()
             .HasOne(o => o.User)

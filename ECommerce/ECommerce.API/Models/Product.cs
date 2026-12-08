@@ -1,17 +1,11 @@
-
-using System.ComponentModel.DataAnnotations;
-
 namespace ECommerce.API.Models;
 
 public class Product
 {
     public int ProductId { get; set; }
 
-    [Required]
-    [MaxLength(150)]
     public string ProductName { get; set; } = string.Empty;
 
-    [MaxLength(500)]
     public string? Description { get; set; }
 
     public decimal Price { get; set; }
@@ -20,7 +14,10 @@ public class Product
 
     public int CategoryId { get; set; }
 
+    public bool IsActive { get; set; } = true;
+
     public Category? Category { get; set; }
 
-    public ICollection<CartItem> CartItems { get; set; } = new List<CartItem>();
+    public ICollection<CartItem> CartItems { get; set; }
+        = new List<CartItem>();
 }
