@@ -1,7 +1,19 @@
 <nav class="navbar">
-  <a routerLink="/home">Home</a>
+  <a routerLink="/">Home</a>
   <a routerLink="/products">All Products</a>
   <a routerLink="/categories">Categories</a>
-  <a routerLink="/orders">My Orders</a>
-  <a routerLink="/contact">Contact</a>
+
+  <ng-container *ngIf="authService.isAdmin()">
+    <a routerLink="/products/add">Add Product</a>
+    <a routerLink="/categories/add">Add Category</a>
+  </ng-container>
+
+  <ng-container *ngIf="authService.isCustomer()">
+    <a routerLink="/orders">My Orders</a>
+  </ng-container>
+
+  <ng-container *ngIf="!authService.isLoggedIn()">
+    <a routerLink="/login">Login</a>
+    <a routerLink="/register">Register</a>
+  </ng-container>
 </nav>

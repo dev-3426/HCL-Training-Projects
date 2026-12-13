@@ -1,4 +1,3 @@
-
 <header class="header">
   <h2 routerLink="/">ShopEase</h2>
 
@@ -14,7 +13,16 @@
   </div>
 
   <div class="header-actions">
-    <span>Login</span>
-    <span>🛒 Cart</span>
+    <ng-container *ngIf="authService.isLoggedIn(); else loggedOutLinks">
+      <span class="user-badge">
+        {{ authService.getCurrentUser()?.name || 'User' }} ({{ authService.getRole() }})
+      </span>
+      <button type="button" class="logout-btn" (click)="logout()">Logout</button>
+    </ng-container>
+    <ng-template #loggedOutLinks>
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    </ng-template>
+    <span *ngIf="!authService.isAdmin()">🛒 Cart</span>
   </div>
 </header>

@@ -2,7 +2,7 @@
 <div class="product-container">
   <h2>Product Management</h2>
 
-  <a routerLink="/products/add" class="add-button">
+  <a *ngIf="authService.isAdmin()" routerLink="/products/add" class="add-button">
     Add Product
   </a>
 
@@ -38,11 +38,11 @@
             View
           </a>
 
-          <a [routerLink]="['/products/edit', product.productId]">
+          <a *ngIf="authService.isAdmin()" [routerLink]="['/products/edit', product.productId]">
             Edit
           </a>
 
-          <button (click)="deleteProduct(product.productId)">
+          <button *ngIf="authService.isAdmin()" (click)="deleteProduct(product.productId)">
             Delete
           </button>
         </td>

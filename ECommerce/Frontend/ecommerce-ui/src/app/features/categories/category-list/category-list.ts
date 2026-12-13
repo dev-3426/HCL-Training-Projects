@@ -3,6 +3,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Category, CategoryService } from '../../../services/category';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-category-list',
@@ -19,7 +20,8 @@ export class CategoryList implements OnInit {
 
   constructor(
     private categoryService: CategoryService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {

@@ -10,6 +10,7 @@ import {
   Product,
   ProductService
 } from '../../../services/product';
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-product-list',
@@ -26,7 +27,8 @@ export class ProductList implements OnInit {
 
   constructor(
     private productService: ProductService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {

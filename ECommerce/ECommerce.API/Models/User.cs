@@ -9,7 +9,7 @@ public class User
 
     [Required]
     [MaxLength(100)]
-    public string FullName { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
 
     [Required]
     [EmailAddress]
@@ -19,8 +19,11 @@ public class User
     [Required]
     public string PasswordHash { get; set; } = string.Empty;
 
+    [Required]
     [MaxLength(20)]
     public string Role { get; set; } = "Customer";
+
+    public bool IsActive { get; set; } = true;
 
     public ICollection<CartItem> CartItems { get; set; } = new List<CartItem>();
 
