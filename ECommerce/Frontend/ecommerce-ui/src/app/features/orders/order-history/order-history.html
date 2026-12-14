@@ -1,0 +1,35 @@
+<div class="orders-container">
+  <h2>My Orders</h2>
+
+  <p *ngIf="loading">Loading orders...</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <p *ngIf="!loading && orders.length === 0">
+    You have not placed any orders yet. <a routerLink="/products">Start shopping</a>
+  </p>
+
+  <table *ngIf="!loading && orders.length > 0" class="orders-table">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Payment</th>
+        <th>Total</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>#{{ order.orderId }}</td>
+        <td>{{ order.orderDate | date: 'medium' }}</td>
+        <td>{{ order.orderStatus }}</td>
+        <td>{{ order.payment?.paymentStatus || 'N/A' }} ({{ order.payment?.paymentMethod || '-' }})</td>
+        <td>₹{{ order.totalAmount }}</td>
+        <td>
+          <a [routerLink]="['/orders', order.orderId]">View Details</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

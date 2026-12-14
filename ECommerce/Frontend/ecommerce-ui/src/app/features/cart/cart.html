@@ -61,6 +61,7 @@
       <div *ngIf="summary.count > 0">
         <p><strong>Total Items:</strong> {{ summary.count }}</p>
         <p><strong>Total Amount:</strong> ₹{{ summary.total }}</p>
+        <a routerLink="/orders/checkout" class="checkout-link">Proceed to Checkout</a>
         <button type="button" class="clear-btn" (click)="clearCart()">Clear Cart</button>
       </div>
     </div>

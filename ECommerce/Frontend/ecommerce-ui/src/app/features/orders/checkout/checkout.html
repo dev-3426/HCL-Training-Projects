@@ -1,0 +1,104 @@
+<div class="checkout-container">
+  <h2>Checkout</h2>
+
+  <p *ngIf="loading">Loading checkout summary...</p>
+
+  <div *ngIf="!loading && cartItems.length === 0" class="empty-state">
+    <p>Your cart is empty. Add items before checking out.</p>
+    <a routerLink="/products">Browse Products</a>
+  </div>
+
+  <div *ngIf="!loading && cartItems.length > 0" class="checkout-grid">
+    <form [formGroup]="checkoutForm" (ngSubmit)="placeOrder()" class="checkout-form">
+      <h3>Delivery Address</h3>
+      <div formGroupName="deliveryAddress">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" formControlName="fullName" placeholder="Recipient full name" />
+          <small class="error" *ngIf="addressGroup.get('fullName')?.touched && addressGroup.get('fullName')?.invalid">
+            Full name is required (min 2 characters).
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="street">Street Address</label>
+          <input id="street" type="text" formControlName="street" placeholder="House no, Street, Area" />
+          <small class="error" *ngIf="addressGroup.get('street')?.touched && addressGroup.get('street')?.invalid">
+            Street address is required (min 5 characters).
+          </small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input id="city" type="text" formControlName="city" />
+            <small class="error" *ngIf="addressGroup.get('city')?.touched && addressGroup.get('city')?.invalid">
+              City is required.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="state">State</label>
+            <input id="state" type="text" formControlName="state" />
+            <small class="error" *ngIf="addressGroup.get('state')?.touched && addressGroup.get('state')?.invalid">
+              State is required.
+            </small>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postalCode">Postal Code</label>
+            <input id="postalCode" type="text" formControlName="postalCode" placeholder="6-digit PIN" />
+            <small class="error" *ngIf="addressGroup.get('postalCode')?.touched && addressGroup.get('postalCode')?.hasError('required')">
+              Postal code is required.
+            </small>
+            <small class="error" *ngIf="addressGroup.get('postalCode')?.touched && addressGroup.get('postalCode')?.hasError('invalidPostalCode')">
+              Postal code must be 6 digits.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input id="phone" type="text" formControlName="phone" placeholder="10-digit phone" />
+            <small class="error" *ngIf="addressGroup.get('phone')?.touched && addressGroup.get('phone')?.hasError('required')">
+              Phone number is required.
+            </small>
+            <small class="error" *ngIf="addressGroup.get('phone')?.touched && addressGroup.get('phone')?.hasError('invalidPhone')">
+              Phone number must be 10 digits.
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <h3>Payment Method</h3>
+      <div class="form-group">
+        <select formControlName="paymentMethod">
+          <option value="Card">Credit / Debit Card</option>
+          <option value="UPI">UPI</option>
+          <option value="COD">Cash on Delivery (COD)</option>
+        </select>
+      </div>
+
+      <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+      <button type="submit" [disabled]="submitting || checkoutForm.invalid">
+        {{ submitting ? 'Placing Order...' : 'Place Order' }}
+      </button>
+    </form>
+
+    <aside class="order-summary">
+      <h3>Order Summary</h3>
+      <ul class="summary-list">
+        <li *ngFor="let item of cartItems">
+          <span>{{ item.productName }} × {{ item.quantity }}</span>
+          <span>₹{{ item.subtotal }}</span>
+        </li>
+      </ul>
+      <div class="summary-total">
+        <strong>Total Amount:</strong>
+        <strong>₹{{ getCalculatedTotal() }}</strong>
+      </div>
+    </aside>
+  </div>
+</div>

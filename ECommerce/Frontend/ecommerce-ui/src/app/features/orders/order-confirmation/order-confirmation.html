@@ -1,0 +1,29 @@
+<div class="confirmation-container">
+  <h2>Order Confirmation</h2>
+
+  <p *ngIf="loading">Loading order confirmation...</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <div *ngIf="order as o" class="confirmation-card">
+    <p class="success-banner">Thank you! Your order #{{ o.orderId }} has been placed.</p>
+
+    <p><strong>Order Status:</strong> {{ o.orderStatus }}</p>
+    <p><strong>Payment Method:</strong> {{ o.payment?.paymentMethod }}</p>
+    <p><strong>Payment Status:</strong> {{ o.payment?.paymentStatus }}</p>
+    <p><strong>Delivery Address:</strong> {{ o.deliveryAddress }}</p>
+    <p><strong>Total Amount:</strong> ₹{{ o.totalAmount }}</p>
+
+    <h4>Items Ordered</h4>
+    <ul>
+      <li *ngFor="let item of o.items">
+        {{ item.productName }} × {{ item.quantity }} — ₹{{ item.subtotal }}
+      </li>
+    </ul>
+
+    <div class="actions">
+      <a [routerLink]="['/orders', o.orderId]">Track Order</a>
+      <a routerLink="/orders">View Order History</a>
+      <a routerLink="/products">Continue Shopping</a>
+    </div>
+  </div>
+</div>

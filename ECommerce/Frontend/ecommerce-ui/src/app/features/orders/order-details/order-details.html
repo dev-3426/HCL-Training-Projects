@@ -1,0 +1,50 @@
+<div class="order-details-container">
+  <h2>Order Details</h2>
+
+  <p *ngIf="loading">Loading order details...</p>
+  <p *ngIf="statusMessage" class="notice">{{ statusMessage }}</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <div *ngIf="order as o" class="order-card">
+    <p><strong>Order ID:</strong> #{{ o.orderId }}</p>
+    <p><strong>Order Date:</strong> {{ o.orderDate | date: 'medium' }}</p>
+    <p><strong>Status:</strong> {{ o.orderStatus }}</p>
+    <p><strong>Delivery Address:</strong> {{ o.deliveryAddress }}</p>
+    <p><strong>Payment:</strong> {{ o.payment?.paymentMethod }} ({{ o.payment?.paymentStatus }})</p>
+
+    <h3>Items</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Unit Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of o.items">
+          <td>{{ item.productName }}</td>
+          <td>₹{{ item.unitPrice }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>₹{{ item.subtotal }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="total"><strong>Total Amount:</strong> ₹{{ o.totalAmount }}</p>
+
+    <div class="actions">
+      <button
+        *ngIf="canCancel()"
+        type="button"
+        class="cancel-btn"
+        [disabled]="cancelling"
+        (click)="cancelOrder()"
+      >
+        {{ cancelling ? 'Cancelling...' : 'Cancel Order' }}
+      </button>
+      <a routerLink="/orders">Back to Order History</a>
+    </div>
+  </div>
+</div>
