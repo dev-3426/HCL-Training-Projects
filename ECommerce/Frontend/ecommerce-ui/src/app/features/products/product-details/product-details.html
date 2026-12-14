@@ -1,16 +1,17 @@
-
 <div class="details-container">
-
   <h2>Product Details</h2>
 
   <p *ngIf="loading">Loading product details...</p>
+
+  <p *ngIf="cartMessage" class="notice">
+    {{ cartMessage }}
+  </p>
 
   <p *ngIf="errorMessage" class="error">
     {{ errorMessage }}
   </p>
 
   <div *ngIf="product as p" class="product-card">
-
     <h3>{{ p.productName }}</h3>
 
     <p><strong>Product ID:</strong> {{ p.productId }}</p>
@@ -29,12 +30,22 @@
       {{ p.isActive ? 'Active' : 'Inactive' }}
     </p>
 
-    <a [routerLink]="['/products/edit', p.productId]">
+    <div *ngIf="!authService.isAdmin()" class="cart-actions">
+      <label for="qty">Quantity:</label>
+      <input id="qty" type="number" min="1" [max]="p.stockQuantity" [(ngModel)]="quantity" />
+      <button
+        type="button"
+        [disabled]="!p.isActive || p.stockQuantity <= 0"
+        (click)="addToCart()"
+      >
+        {{ p.stockQuantity > 0 ? 'Add to Cart' : 'Out of Stock' }}
+      </button>
+    </div>
+
+    <a *ngIf="authService.isAdmin()" [routerLink]="['/products/edit', p.productId]">
       Edit Product
     </a>
-
   </div>
 
   <a routerLink="/products">Back to Products</a>
-
 </div>

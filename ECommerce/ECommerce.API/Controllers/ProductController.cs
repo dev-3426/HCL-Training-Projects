@@ -23,6 +23,20 @@ public class ProductController : ControllerBase
         return Ok(await _service.GetAllAsync());
     }
 
+    [HttpGet("search")]
+    [AllowAnonymous]
+    public async Task<IActionResult> Search([FromQuery] ProductQueryDto query)
+    {
+        try
+        {
+            return Ok(await _service.SearchAsync(query));
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
+
     [HttpGet("{id:int}")]
     [AllowAnonymous]
     public async Task<IActionResult> GetById(int id)

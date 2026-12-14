@@ -1,0 +1,68 @@
+<div class="cart-container">
+  <h2>Shopping Cart</h2>
+
+  <p *ngIf="notifications$ | async as notice" class="notice">
+    {{ notice }}
+  </p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <p *ngIf="loading">Loading cart...</p>
+
+  <ng-container *ngIf="cart$ | async as cart">
+    <div *ngIf="!loading && cart.items.length === 0" class="empty-cart">
+      <p>Your shopping cart is empty.</p>
+      <a routerLink="/products" class="browse-link">Browse Products</a>
+    </div>
+
+    <table *ngIf="!loading && cart.items.length > 0" class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Unit Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cart.items">
+          <td>
+            <a [routerLink]="['/products/details', item.productId]">{{ item.productName }}</a>
+          </td>
+          <td>{{ item.categoryName }}</td>
+          <td>₹{{ item.unitPrice }}</td>
+          <td class="qty-cell">
+            <button type="button" (click)="updateQuantity(item, item.quantity - 1)">-</button>
+            <input
+              type="number"
+              min="1"
+              [max]="item.availableStock"
+              [value]="item.quantity"
+              (change)="onQuantityInputChange(item, $any($event.target).value)"
+            />
+            <button type="button" (click)="updateQuantity(item, item.quantity + 1)">+</button>
+            <small class="stock-info">({{ item.availableStock }} in stock)</small>
+          </td>
+          <td>₹{{ item.subtotal }}</td>
+          <td>
+            <button type="button" class="remove-btn" (click)="removeItem(item.cartItemId)">
+              Remove
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="cartSummary$ | async as summary" class="cart-summary">
+      <div *ngIf="summary.count > 0">
+        <p><strong>Total Items:</strong> {{ summary.count }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ summary.total }}</p>
+        <button type="button" class="clear-btn" (click)="clearCart()">Clear Cart</button>
+      </div>
+    </div>
+  </ng-container>
+</div>

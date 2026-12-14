@@ -14,6 +14,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<User> Users => Set<User>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Product> Products => Set<Product>();
+    public DbSet<Cart> Carts => Set<Cart>();
     public DbSet<CartItem> CartItems => Set<CartItem>();
     public DbSet<Order> Orders => Set<Order>();
 
@@ -85,6 +86,16 @@ public class ApplicationDbContext : DbContext
                     "[StockQuantity] >= 0");
             });
 
+        // Product indexes for search, filter, and sorting performance
+        modelBuilder.Entity<Product>()
+            .HasIndex(p => p.ProductName);
+
+        modelBuilder.Entity<Product>()
+            .HasIndex(p => p.Price);
+
+        modelBuilder.Entity<Product>()
+            .HasIndex(p => new { p.CategoryId, p.IsActive });
+
         // Category - Product relationship
         modelBuilder.Entity<Product>()
             .HasOne(p => p.Category)
@@ -92,20 +103,39 @@ public class ApplicationDbContext : DbContext
             .HasForeignKey(p => p.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        // Cart configuration
+        // Cart configuration (1-to-1 with User)
+        modelBuilder.Entity<Cart>()
+            .HasKey(c => c.CartId);
+
+        modelBuilder.Entity<Cart>()
+            .HasIndex(c => c.UserId)
+            .IsUnique();
+
+        modelBuilder.Entity<Cart>()
+            .HasOne(c => c.User)
+            .WithOne(u => u.Cart)
+            .HasForeignKey<Cart>(c => c.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // CartItem configuration
         modelBuilder.Entity<CartItem>()
-            .HasIndex(c => new { c.UserId, c.ProductId })
+            .HasKey(ci => ci.CartItemId);
+
+        modelBuilder.Entity<CartItem>()
+            .HasIndex(ci => new { ci.CartId, ci.ProductId })
             .IsUnique();
 
         modelBuilder.Entity<CartItem>()
-            .HasOne(c => c.User)
-            .WithMany(u => u.CartItems)
-            .HasForeignKey(c => c.UserId);
+            .HasOne(ci => ci.Cart)
+            .WithMany(c => c.CartItems)
+            .HasForeignKey(ci => ci.CartId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<CartItem>()
-            .HasOne(c => c.Product)
+            .HasOne(ci => ci.Product)
             .WithMany(p => p.CartItems)
-            .HasForeignKey(c => c.ProductId);
+            .HasForeignKey(ci => ci.ProductId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         // Order configuration
         modelBuilder.Entity<Order>()

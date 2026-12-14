@@ -7,6 +7,7 @@ import { ProductForm } from './features/products/product-form/product-form';
 import { ProductDetails } from './features/products/product-details/product-details';
 import { Login } from './features/auth/login/login';
 import { Register } from './features/auth/register/register';
+import { CartComponent } from './features/cart/cart';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
 
@@ -43,6 +44,7 @@ export const routes: Routes = [
     data: { roles: ['Admin'] }
   },
   { path: 'products/details/:id', component: ProductDetails },
+  { path: 'cart', component: CartComponent, canActivate: [authGuard] },
 
   { path: '**', redirectTo: '' }
 ];

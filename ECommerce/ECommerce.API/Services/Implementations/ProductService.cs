@@ -19,6 +19,16 @@ public class ProductService : IProductService
         return await _repository.GetAllAsync();
     }
 
+    public async Task<PagedResultDto<Product>> SearchAsync(ProductQueryDto query)
+    {
+        if (query.MinPrice.HasValue && query.MaxPrice.HasValue && query.MinPrice > query.MaxPrice)
+        {
+            throw new ArgumentException("Minimum price cannot exceed maximum price.");
+        }
+
+        return await _repository.SearchAsync(query);
+    }
+
     public async Task<Product?> GetByIdAsync(int id)
     {
         return await _repository.GetByIdAsync(id);

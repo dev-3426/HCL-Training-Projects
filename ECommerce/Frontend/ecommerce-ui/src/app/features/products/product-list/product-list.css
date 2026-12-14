@@ -1,20 +1,37 @@
-
 .product-container {
-  padding: 24px;
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
 }
 
-h2 {
-  margin-bottom: 20px;
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+  align-items: center;
 }
 
-.add-button {
-  display: inline-block;
-  padding: 10px 16px;
-  margin-bottom: 20px;
-  background: #2563eb;
-  color: white;
-  text-decoration: none;
-  border-radius: 5px;
+.filters-bar input,
+.filters-bar select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.notice {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.error {
+  color: #c62828;
+  margin-bottom: 12px;
 }
 
 table {
@@ -22,24 +39,37 @@ table {
   border-collapse: collapse;
 }
 
-th, td {
-  padding: 12px;
-  border: 1px solid #ddd;
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
   text-align: left;
 }
 
-th {
-  background: #f1f5f9;
+.actions-cell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
-td a {
-  margin-right: 10px;
-}
-
-button {
+.cart-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
   cursor: pointer;
 }
 
-.error {
-  color: red;
+.cart-btn:disabled {
+  background: #b0bec5;
+  cursor: not-allowed;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
 }

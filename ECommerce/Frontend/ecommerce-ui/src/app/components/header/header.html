@@ -23,6 +23,8 @@
       <a routerLink="/login">Login</a>
       <a routerLink="/register">Register</a>
     </ng-template>
-    <span *ngIf="!authService.isAdmin()">🛒 Cart</span>
+    <a *ngIf="!authService.isAdmin()" routerLink="/cart" class="cart-link">
+      🛒 Cart ({{ (cartCount$ | async) ?? 0 }})
+    </a>
   </div>
 </header>
